@@ -59,7 +59,10 @@ fn body_strong_text(text: impl AsRef<str>) -> TextBlock {
 }
 
 fn body_text(text: impl AsRef<str>) -> TextBlock {
-    TextBlock::new().text(text).font_size(14.0)
+    TextBlock::new()
+        .text(text)
+        .font_size(14.0)
+        .text_wrapping(TextWrapping::Wrap)
 }
 
 fn caption_text(text: impl AsRef<str>) -> TextBlock {
@@ -987,7 +990,6 @@ impl Shell {
         if self.loading {
             children.push(ProgressBar::new().is_indeterminate(true).into());
         }
-        children.push(caption_text(self.status.clone()).into());
         if !self.last_batch.is_empty() {
             children.push(
                 Button::new()
@@ -1726,6 +1728,7 @@ impl Shell {
                     )),
                 ),
         )
+        .grid_column(i32::try_from(index).unwrap_or(0))
         .into()
     }
 
@@ -1776,6 +1779,7 @@ impl Shell {
             let device_done = !self.devices.is_empty();
             let adb_failed = self.adb_ok == Some(false);
             return ScrollViewer::new()
+                .grid_row(1)
                 .content(
                     StackPanel::new()
                         .spacing(16.0)
@@ -1865,9 +1869,9 @@ impl Shell {
             .collect();
 
         ScrollViewer::new()
+            .grid_row(1)
             .content(
                 Grid::new()
-                    .grid_row(1)
                     .rows([
                         GridLength::Auto,
                         GridLength::Auto,

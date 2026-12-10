@@ -1,8 +1,10 @@
 //! One package row in the virtualized list (v2).
 //!
 //! 56px, two lines: a 32px monogram icon, a friendly display name in Body
-//! Strong with the package id in Caption below it, and a pill safety badge
-//! (icon + word + colour, never colour alone) on the right.
+//! Strong with the package id in Caption below it, and one horizontal
+//! right-hand line — pill safety badge (icon + word + colour, never colour
+//! alone), state caption, action button — sized to content (v5: the old
+//! stacked right side stretched the pill and clipped the button).
 //!
 //! Row click = select for the detail pane. Checkbox = mark for batch.
 //! Those are two different actions. The selected row draws a CardBackground
@@ -151,7 +153,7 @@ impl Component for PackageRow {
                         GridLength::Pixel(36.0),
                         GridLength::Pixel(36.0),
                         GridLength::STAR,
-                        GridLength::Pixel(150.0),
+                        GridLength::Auto,
                     ])
                     .children((
                         CheckBox::new()
@@ -190,21 +192,21 @@ impl Component for PackageRow {
                                         .opacity(0.6),
                                 )),
                             ),
-                        StackPanel::new().grid_column(3).spacing(4.0).children((
-                            badge,
-                            StackPanel::new()
-                                .orientation(Orientation::Horizontal)
-                                .spacing(8.0)
-                                .children((
-                                    TextBlock::new()
-                                        .text(pkg.state.label())
-                                        .font_size(12.0)
-                                        .opacity(0.6),
-                                    Button::new()
-                                        .on_click(context.message(RowMessage::Act))
-                                        .content(action),
-                                )),
-                        )),
+                        StackPanel::new()
+                            .grid_column(3)
+                            .orientation(Orientation::Horizontal)
+                            .spacing(8.0)
+                            .vertical_alignment(VerticalAlignment::Center)
+                            .children((
+                                badge,
+                                TextBlock::new()
+                                    .text(pkg.state.label())
+                                    .font_size(12.0)
+                                    .opacity(0.6),
+                                Button::new()
+                                    .on_click(context.message(RowMessage::Act))
+                                    .content(action),
+                            )),
                     )),
             )
             .into()
