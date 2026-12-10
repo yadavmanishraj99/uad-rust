@@ -1,0 +1,13 @@
+[package]
+name = "uad-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Platform-independent core for the UAD WinUI debloater: ADB, package lists, filters, snapshots. No UI, no Windows-only code — testable on any OS."
+publish = false
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true

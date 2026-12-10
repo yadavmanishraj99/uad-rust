@@ -1,0 +1,17 @@
+[workspace]
+resolver = "2"
+members = ["crates/uad-core", "crates/uad-winui"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+authors = ["Manishraj Yadav"]
+license = "GPL-3.0"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uad-core = { path = "crates/uad-core" }
+windows-reactor = "0.101"
+windows-reactor-setup = "0.100"

@@ -1,0 +1,22 @@
+[package]
+name = "uad-winui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "WinUI 3 shell for the UAD debloater, in Rust with windows-reactor 0.101. Windows-only."
+publish = false
+
+[[bin]]
+name = "uad-winui"
+path = "src/main.rs"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+uad-core.workspace = true
+windows-reactor.workspace = true
+
+[build-dependencies]
+windows-reactor-setup.workspace = true
