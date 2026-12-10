@@ -7,6 +7,7 @@
 
 mod app;
 mod row;
+mod settings;
 
 use windows_reactor::App;
 
